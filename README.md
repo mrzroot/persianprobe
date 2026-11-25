@@ -62,6 +62,19 @@ uvx --from git+https://github.com/mrzroot/persianprobe persianprobe
 pip install -e .                                              # from a clone
 ```
 
+
+## Turn Persian text differences into a regression test
+
+Compare digit parsing and Yeh equality on both runtimes if installed. A missing or unavailable runtime is not a pass: check the runtimes listed in the result.
+
+```sh
+persianprobe --runtimes python,node --probes parse-int,equal-ye
+```
+
+Use xray to explain a pasted sample. Decide which fields may be normalized and keep the original display text; add a fixture for the exact characters that caused the difference.
+
+See the [bilingual scenario on the project page](docs/index.html#first-check).
+
 ## Usage
 
 ```sh

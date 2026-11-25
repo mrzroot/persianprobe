@@ -107,4 +107,17 @@ pip install -e ".[test]" && pytest     # ۲۵ تست؛ تست runtimeهای غا
 
 MIT · ساخته‌ی [Mohammadreza Zare (mrzroot)](https://github.com/mrzroot) · صفحه‌ی معرفی: https://mrzroot.github.io/persianprobe/
 
+
+## برای تفاوت‌های متن فارسی تست بازگشت بنویس
+
+اگر هر دو اجراگر نصب هستند، خواندن ارقام و برابری شکل‌های «ی» را میان آن‌ها مقایسه کن. نبودن یک اجراگر یعنی آزمایشش انجام نشده؛ فهرست خروجی را بررسی کن.
+
+```sh
+persianprobe --runtimes python,node --probes parse-int,equal-ye
+```
+
+با xray نویسه‌های نمونهٔ کپی‌شده را بررسی کن. مشخص کن کدام فیلد به یکسان‌سازی نیاز دارد و متن نمایشی اصلی را نگه دار؛ برای همان نویسه‌هایی که مشکل‌ساز شده‌اند نمونهٔ تست بساز.
+
+[تمرین دوزبانه در صفحهٔ پروژه](docs/index.html#first-check)
+
 </div>
