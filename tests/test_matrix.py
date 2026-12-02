@@ -104,6 +104,12 @@ def test_cli_strict_exit_code():
     assert cli.main(["--runtimes", "python", "--strict", "--json"]) == 1
 
 
+def test_cli_strict_only_judges_selected_probes(capsys):
+    # parse-int is ok in python; sort-default (a trap there) was not asked for
+    assert cli.main(["--runtimes", "python", "--probes", "parse-int", "--strict", "--json"]) == 0
+    assert [p["id"] for p in json.loads(capsys.readouterr().out)["probes"]] == ["parse-int"]
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_real_node_gets_nan_for_persian_digits():
     res = matrix.run(only=["node"])

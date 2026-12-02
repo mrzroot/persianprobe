@@ -51,7 +51,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         bad = [p for p in pids if p not in BY_ID]
         if bad:
             ap.error("unknown probe(s): " + ", ".join(bad) + " (see --list)")
-    res = matrix.run(only=only, timeout=a.timeout, locale=a.locale)
+    res = matrix.run(only=only, timeout=a.timeout, locale=a.locale, probes=pids)
     if not res.versions:
         sys.stderr.write("no runtime found\n")
         return 2

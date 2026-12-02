@@ -46,7 +46,7 @@ def parse(out: str) -> Dict[str, str]:
 
 
 def run(only: Optional[List[str]] = None, timeout: float = 30.0, locale: str = "C.UTF-8",
-        rts: Optional[List[Runtime]] = None) -> Result:
+        rts: Optional[List[Runtime]] = None, probes: Optional[List[str]] = None) -> Result:
     env = dict(os.environ, LC_ALL=locale, LANG=locale, PYTHONIOENCODING="utf-8")
     res = Result(locale=locale)
     for rt in (rts or runtimes()):
@@ -68,6 +68,8 @@ def run(only: Optional[List[str]] = None, timeout: float = 30.0, locale: str = "
             res.failed[rt.key] = "produced no output"
             continue
         for p in PROBES:
+            if probes and p.id not in probes:
+                continue
             if p.id not in p.idiom.keys() and rt.key not in p.idiom:
                 continue
             raw = data.get(p.id)
