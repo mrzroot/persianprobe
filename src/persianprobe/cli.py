@@ -10,6 +10,8 @@ from .probes import BY_ID
 
 def main(argv: Optional[List[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a cp1252 console cannot encode the check marks: print '?' instead of crashing
+        sys.stdout.reconfigure(errors="replace")
     if argv and argv[0] == "xray":
         ap = argparse.ArgumentParser(prog="persianprobe xray", description="X-ray a Persian string: look-alike and invisible characters.")
         ap.add_argument("text", nargs="?", help="the text ('-' reads stdin)")

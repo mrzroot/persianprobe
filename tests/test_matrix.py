@@ -115,3 +115,12 @@ def test_real_node_gets_nan_for_persian_digits():
     res = matrix.run(only=["node"])
     assert res.cells["parse-int"]["node"].raw == "NaN"
     assert res.cells["jalali-format"]["node"].status == "ok"
+
+
+def test_text_output_on_cp1252_console(monkeypatch):
+    import io, sys
+    buf = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(buf, encoding="cp1252"))
+    cli.main(["--runtimes", "python"])
+    sys.stdout.flush()
+    assert buf.getvalue()
