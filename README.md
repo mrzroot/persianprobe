@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/banner.svg" alt="persianprobe: Does your language handle Persian text the way you think?" width="100%"></p>
+<p align="center"><a href="https://mrzroot.github.io/persianprobe/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="persianprobe: Does your language handle Persian text the way you think?" width="100%"></picture></a></p>
 
 <p align="center">
   <a href="https://github.com/mrzroot/persianprobe/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/mrzroot/persianprobe?style=flat-square"></a>
